@@ -110,3 +110,24 @@ Lag minst en administratorbruker. Dette er en bruker som kan legge inn nye bruke
 
 Lag en eller flere vanlige brukere.  Dette er brukere som kan gjøre jobber og få utbetalinger.
 [[/images/ukelonn_lag_bruker.png|Lag bruker]]
+
+** Sjekk jobbtyper og evt endre beløp
+
+Velg "Adminsterer jobber og jobbtyper" og så "Endre jobbtyper"
+[[/images/ukelonn_endre_jobbtyper.png|Endre jobbtyper]]
+
+Sjekk om beløpene ser fornuftige ut og juster beløpene
+
+** Legg til nye jobbtyper
+
+Dersom du har lyst til å ha noen jobbtyper som ikke er på lista over tilgjengelige jobbtyper, velg "Adminsterer jobber og jobbtyper" og så "Lag ny jobbtype" og legg til de jobbtypene du ønsker:
+[[/images/ukelonn_lag_jobbtype.png|Lag jobbtype]]
+
+** Lag en bonus
+
+Det er mulig å lage "bonuser" som løper for en gitt tidsperiode og kan gi økt betaling for jobbene.
+
+Gå til "Administrer bonuser" og så til "Lag ny bonus" og så kan du f.eks. lage en julebonus, som gir dobbelt betaling i perioden:
+[[/images/ukelonn_lag_julebonus.png|Lag julebonus]]
+
+(URLen for julebildet som brukes til å pynte på bonusen, er https://www.bang.priv.no/ikoner/holly.png )
