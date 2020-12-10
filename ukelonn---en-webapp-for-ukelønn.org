@@ -26,11 +26,11 @@ Databasesystemet som kjøres er PostgreSQL.
 
 Hvilken versjon som brukes er ikke så farlig. Ta den nyeste versjonen som vil kjøre på den maskinen du installerer på (dersom det er en 64-bits Windowsmaskin så er dette i skrivende stund versjon 13.1).
 
-Det du trenger å gjøre nå, er å lage en PostgreSQL-bruker "karaf" med passord "karaf" og så lage en tom database med navn "ukelonn", som er eid av bruker "karaf".
+Det du trenger å gjøre nå, er å lage en PostgreSQL-bruker "karaf" med passord "karaf" og så lage to tomme databaser med navn "authservice" og "ukelonn", begge eid av bruker "karaf" (databasen authservice vil holde brukerinformasjonen og kan brukes av andre applikasjoner som kjører i samme karaf-instans).
 
 Merk: passordet "karaf" både kan og bør du endre senere. Men det må være default-passordet i oppsettfasen.
 
-Så etter at du har installert PostgreSQL, start "pgAdmin 4" og gi passordet du ga ved installasjonen.
+For å lage bruker og databaser, etter at du har installert PostgreSQL, start "pgAdmin 4" fra windows startmeny og gi passordet du ga ved installasjonen.
 
 I "pgAdmin 4":
 1. Høyreklikk "Login/Group Roles" og velg Create->Login/Group Role...
@@ -39,9 +39,17 @@ I "pgAdmin 4":
    2. I "Name", skriv: =karaf=
    3. Velg fanen "Definition"
    4. I "Password", skriv: =karaf=
-   5. Klikk på knappen "Save"
+   5. Velg fanen "Privileges"
+   6. Sett "Can login?" til "Yes"
+   7. Klikk på knappen "Save"
 3. Høyreklikk "Databases" og velg Create->Database...
 4. I dialogen "Create - Database"
+   1. Velg fanen "General"
+   2. I "Database", skriv: =authservice=
+   3. I "Owner", velg: =karaf=
+   4. Klikk på knappen "Save"
+5. Høyreklikk "Databases" og velg Create->Database...
+6. I dialogen "Create - Database"
    1. Velg fanen "General"
    2. I "Database", skriv: =ukelonn=
    3. I "Owner", velg: =karaf=
@@ -59,7 +67,17 @@ Og da er PostgreSQL klar til bruk av webappen.
 
 Følg [[https://karaf.apache.org/manual/latest/quick-start.html][quick start guide]] for å laste ned zip-fil til nyeste release av karaf og start karaf.
 
-I den kommandolinja som dukker opp når karaf starter skal man kjøre kommandoer for å installere webappen.
+Det intruksjonene koker ned til, er:
+1. Last ned zip-fila med nyeste versjonen av karaf
+2. Pakk ut zip-fila
+3. Åpne et kommandolinjevindu ("ledetekst" i windows) og gå ned i katalogen pakket ut fra zip-fila og skriv kommandoen:
+   #+BEGIN_EXAMPLE
+    .\bin\karaf.bat
+   #+END_EXAMPLE
+
+Da vil karaf starte opp og stå å vente på kommandoer.
+
+Neste kapittel tar for seg kommandoene som installerer webappen.
 
 ** Installer webapplikasjonen
 
@@ -82,4 +100,8 @@ feature:install ukelonn-with-postgresql
 Antar at maskinen webappen har blitt installert på heter "ukelonn" og dukker opp som "ukelonn" i hjemmenettverket.
 
 Åpne http://ukelonn:8181/ukelonn i en nettleser, logg inn som bruker admin med passord admin.
+
+Velg "Administrere brukere" og så "Legg til ny bruker".
+
+Lag en administratorbruker. Dette er en bruker som kan legge inn nye brukere, nye jobbtyper, nye utbetalingstyper og registrere utbetalinger av ukelønn.
 
