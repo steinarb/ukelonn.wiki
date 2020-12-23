@@ -1,6 +1,6 @@
 [[https://github.com/steinarb/ukelonn#english-summary][Ukelonn]] is a webapp where your children can register chores they do, and you can register payments of weekly allowance, based on the chores they have done.er en webapp der ungene dine kan registrere jobber de gjør i hjemmet og du kan registrere utbetalinger.
 
-([[ukelonn en webapp for ukelønn][installation instructions in Norwegian]])
+([[ukelonn   en webapp for ukelønn][installation instructions in Norwegian]])
 
 The webapp will give the children (and you) a report on how where they are, compared to the previous month and compared tothe previous year.
 
