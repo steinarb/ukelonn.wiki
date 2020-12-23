@@ -1,5 +1,7 @@
 [[https://github.com/steinarb/ukelonn/][Ukelonn]] er en webapp der ungene dine kan registrere jobber de gjør i hjemmet og du kan registrere utbetalinger.
 
+([[ukelonn a webapp for weekly allowance][installation instructions in English]])
+
 Webappen gir tilbakemelding til ungene (og til deg) hvordan de ligger an i forhold til forrige måned og foregående år.
 
 Webappen har også funksjonalitet for å kunne legge inn bonus-perioder (hos oss har vi f.eks. hatt en tradisjon for dobbelt lønn for jobber i adventstida for å få mer penger til julegaver).
