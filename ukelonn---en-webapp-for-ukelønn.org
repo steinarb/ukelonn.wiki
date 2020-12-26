@@ -22,6 +22,8 @@ Webappen kan til og med kjøres på en RaspberryPi med Raspbian. Men antagelig s
 
 I eksemplene i installasjonsguiden så antar jeg at man installerer webappen lokalt på en windows-PC
 
+Se [[ukelonn installasjon på debian]] for installasjon på debian, ubuntu og raspbian.
+
 ** Installasjon av database
 
 Databasesystemet som kjøres er PostgreSQL.
