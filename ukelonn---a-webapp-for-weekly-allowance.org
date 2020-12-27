@@ -22,6 +22,8 @@ It's possible to run the webapp on a RaspberryPi with Raspbian. However, running
 
 In the examples in this installation guide, I'm assuming the webapp will be installed locally on a windows PC.
 
+See [[ukelonn installing on debian]] for instructions on how to install on debian/ubuntu/raspbian.
+
 ** Installasjon av database
 
 The database system used, is PostgreSQL.
