@@ -1,3 +1,143 @@
-* placeholder
+[[https://github.com/steinarb/ukelonn#english-summary][Ukelonn]] is a webapp where your children can register chores they do, and you can register payments of weekly allowance, based on the chores they have done.er en webapp der ungene dine kan registrere jobber de gjør i hjemmet og du kan registrere utbetalinger.
 
-hi there.
+([[ukelonn   en webapp for ukelønn][installation instructions in Norwegian]])
+
+The webapp will give the children (and you) a report on how where they are, compared to the previous month and compared tothe previous year.
+
+The webapp also has functionality for adding bonus periodes (at our house we've had a tradition for double the pay for chores performed during advent, to get more money for christmas presents.
+
+[[/images/ukelonn_make_payment.png|Make payment]]
+
+* Installation
+
+The webapp can be run locally, or it can be run in the cloud.
+
+The advangate of running the webapp locally, is the one doesn't have to study how to aquire a computing resource in the cloud.
+
+The advantage of running in the cloud, is that you don't have to have a computer powered and running at all times, in your house. Another advantage is that the webapp can be reached from outside of the home network.
+
+Locally the webapp can be run on a PC running windows, a PC running GNU/linux or it can be run on a Mac.
+
+It's possible to run the webapp on a RaspberryPi with Raspbian. However, running an RMDBS like PostgreSQL, will probably not do wonders for the lifetime of the SD card serving as the Pi's "hard disk"...? I once managed to kill an RPi's SD-card with a month of eager writing.
+
+In the examples in this installation guide, I'm assuming the webapp will be installed on a debian/ubuntu/raspbian system.
+
+See [[ukelonn   a webapp for weekly allowance]] for instructions on how to install on a windows PC.
+
+** Setting up the database
+
+The database system used, is PostgreSQL.
+
+[[https://www.postgresql.org/download/][Download and install PostgreSQL]]. Use defaults for all questions.  Remember the password you give as the admin password during the installation.
+
+The exact version of PostgreSQL used isn't critical. Use the newest version that's available on the computer you're installing on (on a 64 bit Windows PC, the newest version is 13.1 at the time of writing. That will work fine. But older versions will work fine as well).
+
+After installation, create a PostgrerSQL user "karaf" with password "karaf", and then create two empty databases named "authservice" and "ukelonn", both owned by user "karaf" (the database authservice will contain user information).
+
+Note: the password "karaf" can, and should, be changed at a later point in time. But during installation, the default password must be used.
+
+For å lage bruker og databaser, etter at du har installert PostgreSQL, gi følgende kommandoer som root:
+ 1. Create a PostgreSQL user with the name "karaf"
+    #+BEGIN_EXAMPLE
+      sudo -u postgres createuser karaf 
+   #+END_EXAMPLE
+ 2. Give "karaf" (without the quotes) when the command prompts for a password
+ 3. Create a blank and empty database "ukelonn", owned by user karaf:
+    #+BEGIN_EXAMPLE
+      sudo -u postgres createdb -O karaf ukelonn
+    #+END_EXAMPLE
+ 4. Create a blank and empty database "authservice", owned by user karaf:
+    #+BEGIN_EXAMPLE
+      sudo -u postgres createdb -O karaf authservice
+    #+END_EXAMPLE
+
+At this point, the PostgreSQL server is ready to be used by the webapp.
+
+** Install apache karaf
+
+Do the following commands as root:
+ 1. From a command line, download the keys for the apt archive where karaf resides:
+    #+BEGIN_EXAMPLE
+      wget -O - https://apt.bang.priv.no/apt_pub.gpg | apt-key add -
+      wget -O - https://apt.bang.priv.no/maven_pub.gpg | apt-key add -
+    #+END_EXAMPLE
+ 2. Open /etc/apt/sources.list in a text editor and add the following lines:
+    #+BEGIN_EXAMPLE
+      # APT archive for apache karaf
+      deb http://apt.bang.priv.no/public stable main
+    #+END_EXAMPLE
+ 3. Install karaf (this will also install java):
+    #+BEGIN_EXAMPLE
+      apt update
+      apt install karaf
+    #+END_EXAMPLE
+
+** Install the webapp
+
+Do the following
+ 1. In a command line window (no need to be root for this), give the command:
+    #+BEGIN_EXAMPLE
+      ssh -p 8101 karaf@localhost
+    #+END_EXAMPLE
+ 2. Give "karaf" (without the quotes) when prompted for a password
+ 3. Add a maven-repo containing the ukelonn applocation (this repo is not built-in to karaf in the same way e.g. maven central is):
+    #+BEGIN_EXAMPLE
+      config:edit org.ops4j.pax.url.mvn
+      config:property-append org.ops4j.pax.url.mvn.repositories ", https://maven.bang.priv.no/repository/@id=ukelonn@snapshots"
+      config:property-set org.ops4j.pax.url.mvn.globalUpdatePolicy always
+      config:update
+    #+END_EXAMPLE
+ 4. Set the default GUI language to English and use English text in the initial database data:
+    #+BEGIN_EXAMPLE
+      config:edit no.priv.bang.ukelonn.backend.UkelonnServiceProvider
+      config:property-set defaultlocale en_GB
+      config:update
+      config:edit no.priv.bang.ukelonn.db.liquibase.test.ProductionLiquibaseRunner
+      config:property-set databaselanguage en_GB
+      config:update
+    #+END_EXAMPLE
+ 5. Install the application (the application and all of its dependencies will be installed using maven):
+    #+BEGIN_EXAMPLE
+      feature:repo-add mvn:no.priv.bang.ukelonn/karaf/LATEST/xml/features
+      feature:install ukelonn-with-postgresql
+    #+END_EXAMPLE
+
+** Add users
+
+The instructions assumes that the computer the webapp has been installed on is named "ukelonn" and is shown as "ukelonn" in the home LAN.
+
+Open http://ukelonn:8181/ukelonn in a browser, and log in as user admin with password admin.
+
+Choose "Administrate users" and then "Add user".
+
+Add at least one administrator. This is a user that can add users, new job types, new payment types, and register allowance payments.
+
+[[/images/ukelonn_create_admin.png|Create admin user]]
+
+Add one or more regular users. These are users that do chores and register them, and receive payments.
+
+[[/images/ukelonn_create_user.png|Create user]]
+
+** Examine included job types
+
+At the top, choose "Administrate jobs and job types", and then choose "Modify job types"
+
+[[/images/ukelonn_modify_jobtypes.png|Modify job types]]
+
+Check if the amounts look sensible, and adjust the amounts, if not.
+
+** Add new job types
+
+If there are job types you feel are missing, choose "Adminitrate jobs and job types", and then "Create new job type" and add the job types you need:
+
+[[/images/ukelonn_create_jobtype.png|Create job type]]
+
+** Create a bonus
+
+It is possible to create "bonuses" running for a period of time, that can give and increased payout for chores.
+
+Select "Administrate bonuses" and then "Create new bonus" and then e.g. create a Christmas bonus, giving twice the payout for the period (as shown in the example):
+
+[[/images/ukelonn_create_jobtype.png|Create christmas bonus]]
+
+(The URL for the Christmasy image used to prettify the bonus, is https://www.bang.priv.no/ikoner/holly.png )

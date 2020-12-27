@@ -69,7 +69,7 @@ Gjør følgende som root:
       # APT archive for apache karaf
       deb http://apt.bang.priv.no/public stable main
     #+END_EXAMPLE
- 3. Installer karaf:
+ 3. Installer karaf (denne kommandoen vil også installere java):
     #+BEGIN_EXAMPLE
       apt update
       apt install karaf

@@ -24,7 +24,7 @@ In the examples in this installation guide, I'm assuming the webapp will be inst
 
 See [[ukelonn installing on debian]] for instructions on how to install on debian/ubuntu/raspbian.
 
-** Installasjon av database
+** Installing the database
 
 The database system used, is PostgreSQL.
 
